@@ -7,4 +7,55 @@
     android:layout_height="match_parent"
     tools:context=".media.ui.MediaActivity">
 
+    <LinearLayout
+        android:id="@+id/back_arrow_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+        <ImageView
+            style="@style/SettingsBackIconStyle"
+            android:id="@+id/back_arrow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginVertical="@dimen/back_arrow_margin"
+            android:layout_marginStart="@dimen/back_arrow_margin"
+            android:layout_marginEnd="@dimen/zero"
+            android:contentDescription="@string/go_back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back_24" />
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/zero"
+            android:layout_marginVertical="4dp"
+            android:paddingBottom="12dp"
+            android:paddingTop="10dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="@dimen/zero"
+            android:text="@string/medialibrary"
+            android:fontFamily="@font/ys_display_medium"
+            android:textColor="@color/text_color"
+            android:textSize="@dimen/tittle_text_size"/>
+    </LinearLayout>
+    <com.google.android.material.tabs.TabLayout
+        android:id="@+id/tabLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/white"
+        app:tabTextColor="@color/black"
+        app:tabMode="fixed"
+        app:tabIndicatorColor="@color/black"
+        app:tabIndicatorFullWidth="false"
+        app:layout_constraintTop_toBottomOf="@id/back_arrow_container"
+        app:tabRippleColor="@color/material_on_background_emphasis_medium"/>
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/pager"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        app:layout_constraintTop_toBottomOf="@id/tabLayout"
+        />
+
+
+
 </androidx.constraintlayout.widget.ConstraintLayout>

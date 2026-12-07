@@ -33,4 +33,6 @@
     <string name="add_to_playlist">добавление в плейлист</string>
     <string name="play_track">Включение трека</string>
     <string name="add_to_favorites">Добавить в избранное</string>
+    <string name="medialibrary">Медиатека</string>
+    <string name="new_playlist">Новый плейлист</string>
 </resources>
