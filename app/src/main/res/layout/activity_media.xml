@@ -42,12 +42,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:background="@color/white"
-        app:tabTextColor="@color/black"
-        app:tabMode="fixed"
-        app:tabIndicatorColor="@color/black"
+        app:tabTextColor="@color/text_color"
+        app:tabPadding="20dp"
         app:tabIndicatorFullWidth="false"
-        app:layout_constraintTop_toBottomOf="@id/back_arrow_container"
-        app:tabRippleColor="@color/material_on_background_emphasis_medium"/>
+        app:tabMode="fixed"
+        app:tabIndicator="@drawable/ic_indicator"
+        app:tabIndicatorColor="@color/text_color"
+        app:layout_constraintTop_toBottomOf="@id/back_arrow_container" />
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/pager"
         android:layout_width="match_parent"
