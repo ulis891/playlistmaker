@@ -38,5 +38,5 @@
     <string name="favorites_tracks">Избранные треки</string>
     <string name="playlists">Плейлисты</string>
     <string name="no_library_tracks_placeholder">Ваша медиатека пуста</string>
-    <string name="no_playlists_placeholder">Вы не создали\n\nни одного плейлиста</string>
+    <string name="no_playlists_placeholder">Вы не создали\nни одного плейлиста</string>
 </resources>

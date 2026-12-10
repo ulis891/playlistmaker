@@ -1,9 +1,10 @@
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="148dp"
-    android:height="2dp"
-    android:viewportWidth="148"
-    android:viewportHeight="2">
-  <path
-      android:pathData="M0,0h148v2h-148z"
-      android:fillColor="#1A1B22"/>
-</vector>
+<?xml version="1.0" encoding="utf-8"?>
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="16dp"
+    android:insetRight="16dp">
+  <shape android:shape="rectangle">
+    <solid android:color="@color/text_color" />
+    <corners android:radius="1.5dp" />
+    <size android:height="2dp" />
+  </shape>
+</inset>
