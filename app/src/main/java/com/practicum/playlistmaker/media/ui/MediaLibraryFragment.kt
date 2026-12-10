@@ -7,6 +7,7 @@ import android.view.ViewGroup
 import androidx.fragment.app.Fragment
 import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.databinding.FragmentMedialibraryBinding
+import org.koin.androidx.viewmodel.ext.android.viewModel
 
 class MediaLibraryFragment : Fragment(){
 
@@ -20,6 +21,9 @@ class MediaLibraryFragment : Fragment(){
         }
     }
     private lateinit var binding: FragmentMedialibraryBinding
+
+    private val favoritesTracksViewModel: FavoritesTracksViewModel by viewModel()
+    private val playlistsViewModel: PlaylistsViewModel by viewModel()
 
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
