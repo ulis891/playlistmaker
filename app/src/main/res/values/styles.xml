@@ -74,6 +74,7 @@
         <item name="android:textColor">@color/button_text</item>
         <item name="tint">@color/icon_color</item>
         <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
     </style>
     <style name="InfoRowBase">
         <item name="android:textSize">13sp</item>
@@ -92,5 +93,10 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:textColor">@color/text_color</item>
         <item name="android:gravity">end</item>
+    </style>
+    <style name="TabTextStyle">
+        <item name="android:fontFamily">@font/ys_display_medium</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textColor">@color/text_color</item>
     </style>
 </resources>
