@@ -3,6 +3,7 @@ package com.practicum.playlistmaker
 import android.app.Application
 import com.practicum.playlistmaker.di.dataModule
 import com.practicum.playlistmaker.di.interactorModule
+import com.practicum.playlistmaker.di.mediaViewModelModule
 import com.practicum.playlistmaker.di.playerViewModelModule
 import com.practicum.playlistmaker.di.repositoryModule
 import com.practicum.playlistmaker.di.searchViewModelModule
@@ -25,7 +26,8 @@ class App : Application(), KoinComponent {
                 interactorModule,
                 searchViewModelModule,
                 playerViewModelModule,
-                settingsViewModelModule
+                settingsViewModelModule,
+                mediaViewModelModule
             )
         }
 
