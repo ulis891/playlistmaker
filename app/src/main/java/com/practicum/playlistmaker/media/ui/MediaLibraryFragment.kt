@@ -20,7 +20,10 @@ class MediaLibraryFragment : Fragment(){
             }
         }
     }
-    private lateinit var binding: FragmentMedialibraryBinding
+
+    private var _binding: FragmentMedialibraryBinding? = null
+    private val binding get() = _binding!!
+
 
     private val favoritesTracksViewModel: FavoritesTracksViewModel by viewModel()
     private val playlistsViewModel: PlaylistsViewModel by viewModel()
@@ -28,7 +31,7 @@ class MediaLibraryFragment : Fragment(){
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
                               savedInstanceState: Bundle?): View? {
-        binding = FragmentMedialibraryBinding.inflate(inflater, container, false)
+        _binding = FragmentMedialibraryBinding.inflate(inflater, container, false)
         return binding.root
     }
 
@@ -49,6 +52,12 @@ class MediaLibraryFragment : Fragment(){
                 binding.mediaMessage.text = getString(R.string.no_playlists_placeholder)
             }
         }
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
+
     }
 
 }
