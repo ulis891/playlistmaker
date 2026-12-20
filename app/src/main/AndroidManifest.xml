@@ -28,10 +28,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".search.ui.SearchActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".media.ui.MediaActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
