@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.databinding.FragmentSearchBinding
-import com.practicum.playlistmaker.player.ui.PlayerActivity
+import com.practicum.playlistmaker.player.ui.PlayerFragment
 import com.practicum.playlistmaker.search.domain.models.Track
 import com.practicum.playlistmaker.search.ui.models.SearchState
 import org.koin.androidx.viewmodel.ext.android.viewModel
@@ -58,12 +58,18 @@ class SearchFragment : Fragment() {
 
         tracksAdapter = TrackAdapter(trackList) { track ->
             viewModel.onTrackClick(track)
-            startActivity(PlayerActivity.createIntent(requireContext(), track.trackId))
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.rootFragmentContainerView, PlayerFragment.createIntent(track.trackId))
+                .addToBackStack(null)
+                .commit()
         }
 
         tracksHistoryAdapter = TrackAdapter(historyTrackList) { track ->
             viewModel.onTrackClick(track)
-            startActivity(PlayerActivity.createIntent(requireContext(), track.trackId))
+            parentFragmentManager.beginTransaction()
+                .replace(R.id.rootFragmentContainerView, PlayerFragment.createIntent(track.trackId))
+                .addToBackStack(null)
+                .commit()
         }
 
         binding.rvTracks.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)

@@ -1,66 +1,72 @@
 package com.practicum.playlistmaker.player.ui
 
-import android.content.Context
-import android.content.Intent
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
+import android.view.ViewGroup
+import androidx.core.os.bundleOf
+import androidx.fragment.app.Fragment
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.practicum.playlistmaker.R
 import com.practicum.playlistmaker.Utils
-import com.practicum.playlistmaker.databinding.ActivityPlayerBinding
+import com.practicum.playlistmaker.databinding.FragmentPlayerBinding
 import com.practicum.playlistmaker.player.ui.models.PlayerState
 import com.practicum.playlistmaker.search.domain.models.Track
 import org.koin.androidx.viewmodel.ext.android.viewModel
 import org.koin.core.parameter.parametersOf
 
-
-class PlayerActivity : AppCompatActivity() {
+class PlayerFragment: Fragment() {
 
     companion object {
         private const val EXTRA_TRACK_ID = "track_id"
 
-        fun createIntent(context: Context, trackId: String): Intent =
-            Intent(context, PlayerActivity::class.java).apply {
-                putExtra(EXTRA_TRACK_ID, trackId)
+        fun createIntent(trackId: String): Fragment{
+            return PlayerFragment().apply {
+                arguments = bundleOf(EXTRA_TRACK_ID to trackId)
             }
+        }
     }
 
-    private lateinit var binding: ActivityPlayerBinding
+    private var _binding: FragmentPlayerBinding? = null
+    private val binding get() = _binding!!
+
     private lateinit var trackId: String
     private val viewModel: PlayerViewModel by viewModel { parametersOf(trackId) }
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        trackId = intent.getStringExtra(EXTRA_TRACK_ID) ?: ""
-        binding = ActivityPlayerBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.player) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
-        }
+    override fun onCreateView(
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View {
+        _binding = FragmentPlayerBinding.inflate(inflater, container, false)
+        return binding.root
+    }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
 
+        trackId = requireArguments().getString(EXTRA_TRACK_ID) ?: ""
 
-
-        binding.backArrow.setOnClickListener { finish() }
+        binding.backArrow.setOnClickListener { parentFragmentManager.popBackStack() }
         binding.ibPlay.setOnClickListener {
             viewModel.playbackControl()
         }
 
-        viewModel.observeTrack().observe(this) { track ->
+        viewModel.observeTrack().observe(viewLifecycleOwner) { track ->
             bindTrack(track)
         }
 
-        viewModel.observePlayerState().observe(this) { state ->
+        viewModel.observePlayerState().observe(viewLifecycleOwner) { state ->
             renderState(state)
         }
+
+
+    }
+
+    override fun onDestroyView() {
+        super.onDestroyView()
+        _binding = null
     }
 
     override fun onPause() {
@@ -72,7 +78,7 @@ class PlayerActivity : AppCompatActivity() {
         Glide.with(this)
             .load(track.getCoverArtwork())
             .centerCrop()
-            .transform(RoundedCorners(Utils.dpToPx(8f, this)))
+            .transform(RoundedCorners(Utils.dpToPx(8f, requireContext())))
             .placeholder(R.drawable.album_placeholder)
             .error(R.drawable.album_placeholder)
             .into(binding.ivAlbumCover)
