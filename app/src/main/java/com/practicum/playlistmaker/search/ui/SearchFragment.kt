@@ -9,6 +9,7 @@ import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
 import androidx.core.widget.addTextChangedListener
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.practicum.playlistmaker.R
@@ -58,18 +59,18 @@ class SearchFragment : Fragment() {
 
         tracksAdapter = TrackAdapter(trackList) { track ->
             viewModel.onTrackClick(track)
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.rootFragmentContainerView, PlayerFragment.createIntent(track.trackId))
-                .addToBackStack(null)
-                .commit()
+            findNavController().navigate(
+                R.id.action_searchFragment_to_playerFragment,
+                PlayerFragment.createArgs(track.trackId)
+            )
         }
 
         tracksHistoryAdapter = TrackAdapter(historyTrackList) { track ->
             viewModel.onTrackClick(track)
-            parentFragmentManager.beginTransaction()
-                .replace(R.id.rootFragmentContainerView, PlayerFragment.createIntent(track.trackId))
-                .addToBackStack(null)
-                .commit()
+            findNavController().navigate(
+                R.id.action_searchFragment_to_playerFragment,
+                PlayerFragment.createArgs(track.trackId)
+            )
         }
 
         binding.rvTracks.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)

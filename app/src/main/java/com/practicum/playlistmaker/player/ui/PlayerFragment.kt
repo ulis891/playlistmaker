@@ -6,6 +6,7 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import com.bumptech.glide.Glide
 import com.bumptech.glide.load.resource.bitmap.RoundedCorners
 import com.practicum.playlistmaker.R
@@ -21,11 +22,8 @@ class PlayerFragment: Fragment() {
     companion object {
         private const val EXTRA_TRACK_ID = "track_id"
 
-        fun createIntent(trackId: String): Fragment{
-            return PlayerFragment().apply {
-                arguments = bundleOf(EXTRA_TRACK_ID to trackId)
-            }
-        }
+        fun createArgs(trackId: String): Bundle =
+            bundleOf(EXTRA_TRACK_ID to trackId)
     }
 
     private var _binding: FragmentPlayerBinding? = null
@@ -48,7 +46,7 @@ class PlayerFragment: Fragment() {
 
         trackId = requireArguments().getString(EXTRA_TRACK_ID) ?: ""
 
-        binding.backArrow.setOnClickListener { parentFragmentManager.popBackStack() }
+        binding.backArrow.setOnClickListener { findNavController().navigateUp() }
         binding.ibPlay.setOnClickListener {
             viewModel.playbackControl()
         }
