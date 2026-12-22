@@ -1,32 +1,32 @@
 package com.practicum.playlistmaker.search.ui
 
+import android.content.Context.INPUT_METHOD_SERVICE
 import android.os.Bundle
+import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
 import android.view.inputmethod.InputMethodManager
-import androidx.activity.enableEdgeToEdge
-import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.ViewCompat
-import androidx.core.view.WindowInsetsCompat
 import androidx.core.widget.addTextChangedListener
+import androidx.fragment.app.Fragment
+import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.practicum.playlistmaker.R
-import com.practicum.playlistmaker.databinding.ActivitySearchBinding
-import com.practicum.playlistmaker.player.ui.PlayerActivity
+import com.practicum.playlistmaker.databinding.FragmentSearchBinding
+import com.practicum.playlistmaker.player.ui.PlayerFragment
 import com.practicum.playlistmaker.search.domain.models.Track
 import com.practicum.playlistmaker.search.ui.models.SearchState
 import org.koin.androidx.viewmodel.ext.android.viewModel
 
-
-class SearchActivity : AppCompatActivity() {
+class SearchFragment : Fragment() {
 
     companion object {
         const val KEY_SEARCH_TEXT = "KEY_SEARCH_TEXT"
         const val EMPTY_TEXT = ""
     }
-
-    private lateinit var binding: ActivitySearchBinding
+    private var _binding: FragmentSearchBinding? = null
+    private val binding get() = _binding!!
 
     private val viewModel: SearchViewModel by viewModel<SearchViewModel>()
 
@@ -38,39 +38,51 @@ class SearchActivity : AppCompatActivity() {
 
     private var currentText: String = EMPTY_TEXT
 
-    override fun onCreate(savedInstanceState: Bundle?) {
-        super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
-        binding = ActivitySearchBinding.inflate(layoutInflater)
-        setContentView(binding.root)
-        ViewCompat.setOnApplyWindowInsetsListener(binding.main) { v, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom)
-            insets
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        _binding = FragmentSearchBinding.inflate(inflater, container, false)
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
+        if (savedInstanceState != null) {
+            currentText = savedInstanceState.getString(KEY_SEARCH_TEXT, EMPTY_TEXT)
+            binding.searchTextInput.setText(currentText)
+            if (currentText.isNotEmpty()) {
+                binding.searchTextInput.setSelection(currentText.length)
+            }
         }
 
         tracksAdapter = TrackAdapter(trackList) { track ->
             viewModel.onTrackClick(track)
-            startActivity(PlayerActivity.createIntent(this, track.trackId))
+            findNavController().navigate(
+                R.id.action_searchFragment_to_playerFragment,
+                PlayerFragment.createArgs(track.trackId)
+            )
         }
 
         tracksHistoryAdapter = TrackAdapter(historyTrackList) { track ->
             viewModel.onTrackClick(track)
-            startActivity(PlayerActivity.createIntent(this, track.trackId))
+            findNavController().navigate(
+                R.id.action_searchFragment_to_playerFragment,
+                PlayerFragment.createArgs(track.trackId)
+            )
         }
 
-        binding.rvTracks.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+        binding.rvTracks.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
         binding.rvTracks.adapter = tracksAdapter
 
-        binding.rvHistoryTracks.layoutManager = LinearLayoutManager(this, RecyclerView.VERTICAL, false)
+        binding.rvHistoryTracks.layoutManager = LinearLayoutManager(requireContext(), RecyclerView.VERTICAL, false)
         binding.rvHistoryTracks.adapter = tracksHistoryAdapter
-
-        binding.backArrow.setOnClickListener { finish() }
 
         binding.buttonClear.setOnClickListener {
             binding.searchTextInput.text.clear()
             viewModel.onClearInput()
-            val inputMethodManager = getSystemService(INPUT_METHOD_SERVICE) as? InputMethodManager
+            val inputMethodManager = requireContext().getSystemService(INPUT_METHOD_SERVICE) as InputMethodManager
             inputMethodManager?.hideSoftInputFromWindow(binding.searchTextInput.windowToken, 0)
         }
 
@@ -108,11 +120,10 @@ class SearchActivity : AppCompatActivity() {
             false
         }
 
-        viewModel.observeState().observe(this) { state ->
+        viewModel.observeState().observe(viewLifecycleOwner) { state ->
             render(state)
         }
     }
-
     private fun render(state: SearchState) {
         when (state) {
             is SearchState.Loading -> showLoading()
@@ -202,14 +213,5 @@ class SearchActivity : AppCompatActivity() {
     override fun onSaveInstanceState(outState: Bundle) {
         super.onSaveInstanceState(outState)
         outState.putString(KEY_SEARCH_TEXT, currentText)
-    }
-
-    override fun onRestoreInstanceState(savedInstanceState: Bundle) {
-        super.onRestoreInstanceState(savedInstanceState)
-        currentText = savedInstanceState.getString(KEY_SEARCH_TEXT, EMPTY_TEXT)
-        binding.searchTextInput.setText(currentText)
-        if (currentText.isNotEmpty()) {
-            binding.searchTextInput.setSelection(currentText.length)
-        }
     }
 }

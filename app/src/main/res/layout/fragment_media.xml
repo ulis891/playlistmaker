@@ -6,7 +6,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@color/regular_background"
-    tools:context=".media.ui.MediaActivity">
+    tools:context=".media.ui.MediaFragment">
 
     <LinearLayout
         android:id="@+id/back_arrow_container"
@@ -14,17 +14,6 @@
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         app:layout_constraintTop_toTopOf="parent">
-        <ImageView
-            style="@style/SettingsBackIconStyle"
-            android:id="@+id/back_arrow"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="@dimen/back_arrow_margin"
-            android:layout_marginStart="@dimen/back_arrow_margin"
-            android:layout_marginEnd="@dimen/zero"
-            android:contentDescription="@string/go_back"
-            android:padding="12dp"
-            android:src="@drawable/ic_arrow_back_24" />
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
